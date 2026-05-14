@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shafiq Industry | Demand & Raw Materials | Products Price</title>
+    <meta name="description" content="Shafiq Industry - Submit Local & Karachi Demand, manage raw materials, browse industrial products pricing.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'accent': {
+                            DEFAULT: '#0d9488',
+                            light: '#2dd4bf',
+                            dark: '#0f766e',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #0B1120;
+            --bg-secondary: #111827;
+            --surface: rgba(17, 25, 40, 0.6);
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --accent: #0d9488;
+            --accent-light: #2dd4bf;
+            --accent-dark: #0f766e;
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        * { scroll-behavior: smooth; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #111827 0%, #0B1120 60%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            padding-top: 56px; /* height of navbar on mobile */
+        }
+        @media (min-width: 768px) {
+            body { padding-top: 64px; } /* height of navbar on desktop */
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0B1120; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #0d9488, #0f766e); border-radius: 10px; }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        .glass-card {
+            background: rgba(17, 25, 40, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .glass-card:hover {
+            border-color: rgba(13, 148, 136, 0.5);
+            box-shadow: 0 20px 40px rgba(13, 148, 136, 0.1);
+            transform: translateY(-4px);
+        }
+        .nav-glass {
+            background: rgba(11, 17, 32, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            transition: all 0.3s ease;
+        }
+        .nav-scrolled {
+            background: rgba(11, 17, 32, 0.95);
+            border-bottom: 1px solid rgba(13, 148, 136, 0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .input-premium {
+            background: rgba(17, 25, 40, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 11px 14px;
+            color: #F1F5F9;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .input-premium:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+            background: rgba(17, 25, 40, 0.9);
+        }
+        .input-premium::placeholder { color: #94a3b8; }
+        select.input-premium {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 32px;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.25);
+        }
+        .btn-premium:hover {
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-outline-premium {
+            background: transparent;
+            color: #0d9488;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 14px;
+            border: 2px solid rgba(13, 148, 136, 0.5);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.3px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-premium:hover {
+            border-color: #0d9488;
+            background: rgba(13, 148, 136, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .autocomplete-wrap { position: relative; flex: 1; min-width: 0; }
+        .autocomplete-dropdown {
+            position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px; max-height: 190px; overflow-y: auto;
+            z-index: 9999; display: none;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+        .autocomplete-dropdown.show { display: block; animation: fadeIn 0.2s ease-out; }
+        .autocomplete-item {
+            padding: 10px 14px; cursor: pointer; color: #CBD5E1;
+            font-size: 0.88rem; transition: all 0.15s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .autocomplete-item:last-child { border-bottom: none; }
+        .autocomplete-item:hover, .autocomplete-item.active { background: rgba(13, 148, 136, 0.2); color: #fff; }
+        .autocomplete-item .highlight { color: #2dd4bf; font-weight: 600; }
+
+        .product-card {
+            background: rgba(17, 25, 40, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px; padding: 16px 20px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .product-card:hover {
+            border-color: rgba(13, 148, 136, 0.5);
+            box-shadow: 0 8px 25px rgba(13, 148, 136, 0.1);
+            transform: translateY(-2px);
+        }
+        .action-btns { display: flex; gap: 6px; flex-shrink: 0; }
+        .action-btn {
+            width: 34px; height: 34px; border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05);
+            color: #CBD5E1; cursor: pointer; transition: all 0.3s ease;
+            font-size: 14px; display: flex; align-items: center; justify-content: center;
+        }
+        .action-btn:hover { background: rgba(13, 148, 136, 0.2); border-color: #0d9488; color: #2dd4bf; }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            z-index: 1500; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); padding: 16px;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            transform: translateY(25px) scale(0.94);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 88vh; overflow-y: auto; width: 100%; max-width: 620px;
+            background: #111827; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+
+        .float-wa {
+            position: fixed; bottom: 28px; right: 24px; z-index: 999;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            animation: pulse-slow 3s ease-in-out infinite; transition: all 0.3s ease;
+            border: none; font-size: 24px; color: #fff; text-decoration: none;
+        }
+        .float-wa:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37, 211, 102, 0.55); }
+        .scroll-top {
+            position: fixed; bottom: 98px; right: 24px; z-index: 998;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(17, 25, 40, 0.8); backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: all 0.3s ease; opacity: 0; visibility: hidden; transform: translateY(16px);
+            color: #0d9488; font-size: 16px;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-top:hover { background: rgba(13, 148, 136, 0.2); border-color: #0d9488; }
+
+        .accent-line { width: 50px; height: 3px; background: linear-gradient(90deg, #0d9488, #2dd4bf); border-radius: 10px; }
+        .reveal { opacity: 0; transform: translateY(35px); transition: all 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .product-row { animation: fadeIn 0.35s ease-out; }
+
+        .mobile-menu {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100vh;
+            background: #0B1120; z-index: 1600;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 28px 22px; border-left: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex; flex-direction: column; gap: 6px; box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu-backdrop {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+            z-index: 1599; opacity: 0; visibility: hidden; transition: all 0.35s ease;
+        }
+        .mobile-menu-backdrop.active { opacity: 1; visibility: visible; }
+
+        @media (max-width: 640px) {
+            body { padding-top: 56px; }
+            .nav-glass { top: 0; }
+            .float-wa { bottom: 18px; right: 12px; width: 48px; height: 48px; font-size: 20px; }
+            .scroll-top { bottom: 78px; right: 12px; width: 38px; height: 38px; font-size: 14px; }
+            .modal-overlay { align-items: flex-end; padding: 0; }
+            .modal-content { border-radius: 24px 24px 0 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body class="font-inter antialiased">
+
+    <!-- NAVBAR (without admin header) -->
+    <nav id="navbar" class="nav-glass">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14 md:h-16">
+            <div class="flex items-center gap-3">
+                <a href="#" class="flex items-center gap-2.5 group flex-shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center text-white font-bold text-base shadow-lg shadow-teal-900/30">
+                        <i class="fas fa-industry text-sm"></i>
+                    </div>
+                    <span class="font-poppins font-bold text-base md:text-lg text-slate-100">Shafiq<span class="text-accent">Industry</span></span>
+                </a>
+            </div>
+            <button id="mobileMenuToggle" class="md:hidden text-slate-300 p-2 rounded-lg hover:bg-white/10"><i class="fas fa-bars text-lg"></i></button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenuBackdrop" class="mobile-menu-backdrop"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="flex justify-between items-center mb-4">
+            <span class="font-poppins font-bold text-slate-100">Menu</span>
+            <button id="mobileMenuClose" class="text-slate-400 hover:text-white p-2"><i class="fas fa-times text-lg"></i></button>
+        </div>
+        <a href="#demand-cards" class="block px-3 py-3 rounded-xl text-slate-300 hover:text-accent hover:bg-white/5" onclick="closeMobileMenu()">Demand Services</a>
+        <a href="#products-section" class="block px-3 py-3 rounded-xl text-slate-300 hover:text-accent hover:bg-white/5" onclick="closeMobileMenu()">Products Price</a>
+        <div class="mt-auto text-xs text-slate-500">Managed by Admin Staff</div>
+    </div>
+
+    <!-- HERO -->
+    <section class="pt-6 md:pt-10 pb-10 text-center">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="font-poppins font-extrabold text-4xl sm:text-5xl md:text-6xl text-white tracking-tight mb-3 reveal">
+                Welcome to <span class="bg-gradient-to-r from-accent-light via-accent to-accent-dark bg-clip-text text-transparent">Shafiq Industry</span>
+            </h1>
+            <p class="text-slate-400 text-lg sm:text-xl reveal" style="animation-delay:0.15s;">Professional Demand Management & Industrial Raw Materials</p>
+        </div>
+    </section>
+
+    <!-- DEMAND CARDS -->
+    <section id="demand-cards" class="py-10 md:py-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-3 gap-6 md:gap-8">
+                <div class="glass-card p-6 text-center group reveal" onclick="openModal('localDemandModal')">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center text-white text-2xl mx-auto mb-5 shadow-lg shadow-teal-900/30 group-hover:shadow-teal-900/50 transition-all duration-300">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg text-white mb-2">Local Demand</h3>
+                    <p class="text-slate-400 text-sm">Submit local item demands with price & quantity</p>
+                    <span class="inline-block mt-4 text-accent text-sm font-medium group-hover:text-accent-light">Open Form →</span>
+                </div>
+                <div class="glass-card p-6 text-center group reveal" onclick="openModal('karachiDemandModal')">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center text-white text-2xl mx-auto mb-5 shadow-lg shadow-teal-900/30 group-hover:shadow-teal-900/50 transition-all duration-300">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg text-white mb-2">Karachi Demand</h3>
+                    <p class="text-slate-400 text-sm">Karachi region demand management</p>
+                    <span class="inline-block mt-4 text-accent text-sm font-medium group-hover:text-accent-light">Open Form →</span>
+                </div>
+                <div class="glass-card p-6 text-center group reveal" onclick="openModal('rawMaterialModal')">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center text-white text-2xl mx-auto mb-5 shadow-lg shadow-teal-900/30 group-hover:shadow-teal-900/50 transition-all duration-300">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg text-white mb-2">Raw Materials</h3>
+                    <p class="text-slate-400 text-sm">Add raw material items with quantity (KG/Ltr)</p>
+                    <span class="inline-block mt-4 text-accent text-sm font-medium group-hover:text-accent-light">Open Form →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS PRICE SECTION -->
+    <section id="products-section" class="py-10 md:py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 reveal">
+                <h2 class="font-poppins font-bold text-3xl sm:text-4xl text-white">Products & Pricing</h2>
+                <div class="accent-line mx-auto mt-3"></div>
+                <p class="text-slate-400 text-sm mt-3">Search to view prices per piece. Add to demand forms with one click.</p>
+            </div>
+            <div class="max-w-lg mx-auto mb-8 reveal">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                    <input type="text" id="productSearch" placeholder="Search products..." class="input-premium pl-11 pr-10 py-3.5 rounded-2xl" oninput="filterProducts()">
+                    <button onclick="clearSearch()" id="clearSearchBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-accent opacity-0 pointer-events-none"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div id="searchPrompt" class="text-center py-12 reveal"><i class="fas fa-search text-4xl text-slate-600 mb-3"></i><p class="text-slate-500">Search for products to view prices</p></div>
+            <div id="productsGrid" class="grid sm:grid-cols-2 gap-4 reveal hidden"></div>
+            <div id="noResults" class="hidden text-center py-12 reveal"><i class="fas fa-box-open text-4xl text-slate-600 mb-3"></i><p class="text-slate-500">No products found.</p><button onclick="clearSearch()" class="text-accent mt-2">Clear search</button></div>
+        </div>
+    </section>
+
+    <!-- FOOTER (with Managed by Admin Staff) -->
+    <footer class="border-t border-white/5 py-6 text-center">
+        <p class="text-slate-500 text-xs">Managed by Admin Staff</p>
+        <p class="text-slate-500 text-xs mt-1">&copy; <span id="currentYear"></span> Shafiq Industry.</p>
+    </footer>
+
+    <!-- LOCAL DEMAND MODAL -->
+    <div id="localDemandModal" class="modal-overlay" onclick="closeModalOutside(event,'localDemandModal')">
+        <div class="modal-content p-5 sm:p-7 relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('localDemandModal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400"><i class="fas fa-times"></i></button>
+            <h3 class="font-poppins font-bold text-xl text-white mb-5">Local Demand</h3>
+            <form id="localDemandForm" onsubmit="submitDemand(event,'local')" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div><label class="text-xs text-slate-400 mb-1.5 block">Date <span class="text-accent">*</span></label><input type="date" name="date" required class="input-premium"></div>
+                    <div><label class="text-xs text-slate-400 mb-1.5 block">Department <span class="text-accent">*</span></label><input type="text" name="department" placeholder="Dept" required class="input-premium"></div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 mb-2 block">Items <span class="text-accent">*</span></label>
+                    <div id="localProductRows">
+                        <div class="product-row flex flex-col sm:flex-row gap-2.5 mb-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                            <div class="autocomplete-wrap"><input type="text" name="productName[]" placeholder="Item Name" required class="input-premium product-name-input" autocomplete="off"><ul class="autocomplete-dropdown"></ul></div>
+                            <div class="flex gap-2"><input type="number" name="productQty[]" placeholder="Qty" required min="1" class="input-premium w-20"><select name="productUnit[]" class="input-premium w-16"><option value="Pcs">Pcs</option><option value="KG">KG</option><option value="Ltr">Ltr</option></select></div>
+                            <input type="number" name="productPrice[]" placeholder="Price/unit" step="0.01" class="input-premium w-28 price-input">
+                            <button type="button" class="remove-row-btn hidden text-red-400 p-2" onclick="removeProductRow(this)"><i class="fas fa-trash-alt text-sm"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addProductRow('localProductRows')" class="mt-2 text-accent text-xs bg-teal-900/20 px-3 py-2 rounded-xl border border-teal-500/20 inline-flex items-center gap-2"><i class="fas fa-plus-circle"></i> Add More</button>
+                </div>
+                <button type="submit" class="btn-premium w-full justify-center">Submit via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- KARACHI DEMAND MODAL -->
+    <div id="karachiDemandModal" class="modal-overlay" onclick="closeModalOutside(event,'karachiDemandModal')">
+        <div class="modal-content p-5 sm:p-7 relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('karachiDemandModal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400"><i class="fas fa-times"></i></button>
+            <h3 class="font-poppins font-bold text-xl text-white mb-5">Karachi Demand</h3>
+            <form id="karachiDemandForm" onsubmit="submitDemand(event,'karachi')" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div><label class="text-xs text-slate-400 mb-1.5 block">Date <span class="text-accent">*</span></label><input type="date" name="date" required class="input-premium"></div>
+                    <div><label class="text-xs text-slate-400 mb-1.5 block">Department <span class="text-accent">*</span></label><input type="text" name="department" placeholder="Dept" required class="input-premium"></div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 mb-2 block">Items <span class="text-accent">*</span></label>
+                    <div id="karachiProductRows">
+                        <div class="product-row flex flex-col sm:flex-row gap-2.5 mb-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                            <div class="autocomplete-wrap"><input type="text" name="productName[]" placeholder="Item Name" required class="input-premium product-name-input" autocomplete="off"><ul class="autocomplete-dropdown"></ul></div>
+                            <div class="flex gap-2"><input type="number" name="productQty[]" placeholder="Qty" required min="1" class="input-premium w-20"><select name="productUnit[]" class="input-premium w-16"><option value="Pcs">Pcs</option><option value="KG">KG</option><option value="Ltr">Ltr</option></select></div>
+                            <input type="number" name="productPrice[]" placeholder="Price/unit" step="0.01" class="input-premium w-28 price-input">
+                            <button type="button" class="remove-row-btn hidden text-red-400 p-2" onclick="removeProductRow(this)"><i class="fas fa-trash-alt text-sm"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addProductRow('karachiProductRows')" class="mt-2 text-accent text-xs bg-teal-900/20 px-3 py-2 rounded-xl border border-teal-500/20 inline-flex items-center gap-2"><i class="fas fa-plus-circle"></i> Add More</button>
+                </div>
+                <button type="submit" class="btn-premium w-full justify-center">Submit via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RAW MATERIAL MODAL (editable unit) -->
+    <div id="rawMaterialModal" class="modal-overlay" onclick="closeModalOutside(event,'rawMaterialModal')">
+        <div class="modal-content p-5 sm:p-7 relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('rawMaterialModal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400"><i class="fas fa-times"></i></button>
+            <h3 class="font-poppins font-bold text-xl text-white mb-5">Raw Material Request</h3>
+            <form id="rawMaterialForm" onsubmit="submitRawMaterial(event)" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div><label class="text-xs text-slate-400 mb-1.5 block">Date <span class="text-accent">*</span></label><input type="date" name="date" required class="input-premium"></div>
+                    <div><label class="text-xs text-slate-400 mb-1.5 block">Department <span class="text-accent">*</span></label><input type="text" name="department" placeholder="Dept" required class="input-premium"></div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 mb-2 block">Items <span class="text-accent">*</span></label>
+                    <div id="rawMaterialRows">
+                        <div class="product-row flex flex-col sm:flex-row gap-2.5 mb-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                            <input type="text" name="itemName[]" placeholder="Item Name" required class="input-premium flex-1">
+                            <div class="flex gap-2">
+                                <input type="number" name="itemQty[]" placeholder="Qty" required min="1" class="input-premium w-24">
+                                <input type="text" name="itemUnit[]" placeholder="Unit" list="unitSuggestions" class="input-premium w-20" value="KG">
+                                <datalist id="unitSuggestions">
+                                    <option value="KG">
+                                    <option value="Ltr">
+                                    <option value="Ton">
+                                    <option value="Meter">
+                                </datalist>
+                            </div>
+                            <button type="button" class="remove-row-btn hidden text-red-400 p-2" onclick="removeRawRow(this)"><i class="fas fa-trash-alt text-sm"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addRawRow()" class="mt-2 text-accent text-xs bg-teal-900/20 px-3 py-2 rounded-xl border border-teal-500/20 inline-flex items-center gap-2"><i class="fas fa-plus-circle"></i> Add More</button>
+                </div>
+                <button type="submit" class="btn-premium w-full justify-center">Submit via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="https://wa.me/923269076490" target="_blank" class="float-wa" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <button id="scrollTopBtn" class="scroll-top" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        const products = [
+            { name: 'Cutting Disk 5"', price: '50 PKR', priceValue: 50 },
+            { name: 'Buff Disk 5"', price: '150 PKR', priceValue: 150 },
+            { name: 'Welding Rod 12 no', price: '900 PKR', priceValue: 900 },
+            { name: 'Welding Rod 10 no', price: '1800 PKR', priceValue: 1800 },
+            { name: 'Bearing 6202', price: '150 PKR', priceValue: 150 },
+            { name: 'Bearing 6204', price: '220 PKR', priceValue: 220 },
+            { name: 'Cutting Disk 9"', price: '350 PKR', priceValue: 350 },
+            { name: 'Taflan Tape', price: '20 PKR', priceValue: 20 },
+            { name: 'Power Cutting Disk 14"', price: '600 PKR', priceValue: 600 },
+            { name: 'Granding Disk 9"', price: '600 PKR', priceValue: 600 },
+        ];
+
+        function escapeHTML(str) { return str.replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+        function renderProducts(filtered) {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+            const prompt = document.getElementById('searchPrompt');
+            const query = document.getElementById('productSearch').value.trim();
+            if (!query) { grid.classList.add('hidden'); noResults.classList.add('hidden'); prompt.classList.remove('hidden'); return; }
+            prompt.classList.add('hidden');
+            if (!filtered.length) { grid.classList.add('hidden'); noResults.classList.remove('hidden'); return; }
+            noResults.classList.add('hidden'); grid.classList.remove('hidden');
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card reveal">
+                    <div class="flex items-center gap-3 min-w-0 flex-1"><span class="font-medium text-slate-200 text-sm truncate">${p.name}</span></div>
+                    <div class="flex items-center gap-2"><span class="font-bold text-accent text-sm">${p.price}</span>
+                        <div class="action-btns">
+                            <button class="action-btn" onclick="event.stopPropagation(); openDemandWithProduct('${escapeHTML(p.name)}','local')">📍</button>
+                            <button class="action-btn" onclick="event.stopPropagation(); openDemandWithProduct('${escapeHTML(p.name)}','karachi')">🏙️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            setTimeout(() => {
+                document.querySelectorAll('#productsGrid .reveal').forEach(el => el.classList.add('visible'));
+            }, 50);
+        }
+
+        function filterProducts() {
+            const q = document.getElementById('productSearch').value.toLowerCase().trim();
+            const btn = document.getElementById('clearSearchBtn');
+            if (q.length > 0) {
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+                btn.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none');
+                btn.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(q)));
+        }
+
+        function clearSearch() {
+            document.getElementById('productSearch').value = '';
+            document.getElementById('clearSearchBtn').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('clearSearchBtn').classList.remove('opacity-100', 'pointer-events-auto');
+            document.getElementById('productsGrid').classList.add('hidden');
+            document.getElementById('noResults').classList.add('hidden');
+            document.getElementById('searchPrompt').classList.remove('hidden');
+        }
+
+        function setupAutocomplete(input) {
+            const wrap = input.closest('.autocomplete-wrap');
+            const dropdown = wrap.querySelector('.autocomplete-dropdown');
+            let active = -1;
+            function filter() {
+                const q = input.value.toLowerCase().trim();
+                if (!q) { dropdown.classList.remove('show'); return; }
+                const matches = products.filter(p => p.name.toLowerCase().includes(q));
+                if (!matches.length) { dropdown.classList.remove('show'); return; }
+                dropdown.innerHTML = matches.map(p => {
+                    const hl = p.name.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'), '<span class="highlight">$1</span>');
+                    return `<li class="autocomplete-item" data-name="${escapeHTML(p.name)}" data-price="${p.priceValue}">${hl} (${p.price})</li>`;
+                }).join('');
+                dropdown.classList.add('show'); active = -1;
+            }
+            input.addEventListener('input', filter);
+            input.addEventListener('focus', () => { if (input.value.trim()) filter(); });
+            input.addEventListener('keydown', (e) => {
+                const items = dropdown.querySelectorAll('.autocomplete-item');
+                if (!dropdown.classList.contains('show') || !items.length) return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); items.forEach((it, i) => it.classList.toggle('active', i === active)); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); items.forEach((it, i) => it.classList.toggle('active', i === active)); }
+                else if (e.key === 'Enter') { e.preventDefault(); if (active >= 0 && items[active]) items[active].click(); }
+                else if (e.key === 'Escape') { dropdown.classList.remove('show'); }
+            });
+            dropdown.addEventListener('click', (e) => {
+                const item = e.target.closest('.autocomplete-item');
+                if (!item) return;
+                input.value = item.dataset.name;
+                dropdown.classList.remove('show');
+                const row = input.closest('.product-row');
+                if (row) {
+                    row.querySelector('.price-input').value = item.dataset.price || '';
+                    row.querySelector('input[name="productQty[]"]').focus();
+                }
+            });
+            document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) dropdown.classList.remove('show'); });
+        }
+
+        function initAutocomplete(container) {
+            container.querySelectorAll('.product-name-input').forEach(i => { if (!i.dataset.init) { setupAutocomplete(i); i.dataset.init = '1'; } });
+        }
+
+        function createProductRow() {
+            return `<div class="product-row flex flex-col sm:flex-row gap-2.5 mb-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div class="autocomplete-wrap"><input type="text" name="productName[]" placeholder="Item Name" required class="input-premium product-name-input" autocomplete="off"><ul class="autocomplete-dropdown"></ul></div>
+                <div class="flex gap-2"><input type="number" name="productQty[]" placeholder="Qty" required min="1" class="input-premium w-20"><select name="productUnit[]" class="input-premium w-16"><option>Pcs</option><option>KG</option><option>Ltr</option></select></div>
+                <input type="number" name="productPrice[]" placeholder="Price/unit" step="0.01" class="input-premium w-28 price-input">
+                <button type="button" class="remove-row-btn hidden text-red-400 p-2" onclick="removeProductRow(this)"><i class="fas fa-trash-alt text-sm"></i></button>
+            </div>`;
+        }
+
+        function addProductRow(containerId) {
+            const container = document.getElementById(containerId);
+            const row = document.createElement('div'); row.innerHTML = createProductRow(); const el = row.firstElementChild;
+            container.appendChild(el); setupAutocomplete(el.querySelector('.product-name-input')); updateRemoveButtons(container);
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.querySelector('.product-name-input').focus();
+        }
+
+        function removeProductRow(btn) {
+            const row = btn.closest('.product-row'); const cont = row.parentElement;
+            if (cont.querySelectorAll('.product-row').length <= 1) { row.querySelectorAll('input').forEach(i => i.value = ''); return; }
+            row.style.opacity = '0'; row.style.transform = 'translateX(20px)'; setTimeout(() => { row.remove(); updateRemoveButtons(cont); }, 250);
+        }
+        function updateRemoveButtons(cont) { cont.querySelectorAll('.product-row').forEach(r => r.querySelector('.remove-row-btn').classList.toggle('hidden', cont.querySelectorAll('.product-row').length === 1)); }
+
+        function openDemandWithProduct(name, type) {
+            const modalId = type === 'local' ? 'localDemandModal' : 'karachiDemandModal';
+            const contId = type === 'local' ? 'localProductRows' : 'karachiProductRows';
+            openModal(modalId);
+            const cont = document.getElementById(contId);
+            const firstRow = cont.querySelector('.product-row');
+            if (firstRow.querySelector('.product-name-input').value.trim() !== '') {
+                addProductRow(contId);
+                const newRow = cont.querySelectorAll('.product-row')[cont.querySelectorAll('.product-row').length - 1];
+                setTimeout(() => {
+                    newRow.querySelector('.product-name-input').value = name;
+                    const prod = products.find(p => p.name === name);
+                    if (prod) newRow.querySelector('.price-input').value = prod.priceValue;
+                    newRow.querySelector('input[name="productQty[]"]').focus();
+                }, 400);
+            } else {
+                firstRow.querySelector('.product-name-input').value = name;
+                const prod = products.find(p => p.name === name);
+                if (prod) firstRow.querySelector('.price-input').value = prod.priceValue;
+                firstRow.querySelector('input[name="productQty[]"]').focus();
+            }
+        }
+
+        function addRawRow() {
+            const container = document.getElementById('rawMaterialRows');
+            const row = document.createElement('div');
+            row.className = 'product-row flex flex-col sm:flex-row gap-2.5 mb-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/5';
+            row.innerHTML = `
+                <input type="text" name="itemName[]" placeholder="Item Name" required class="input-premium flex-1">
+                <div class="flex gap-2">
+                    <input type="number" name="itemQty[]" placeholder="Qty" required min="1" class="input-premium w-24">
+                    <input type="text" name="itemUnit[]" placeholder="Unit" list="unitSuggestions" class="input-premium w-20" value="KG">
+                </div>
+                <button type="button" class="remove-row-btn text-red-400 p-2" onclick="removeRawRow(this)"><i class="fas fa-trash-alt text-sm"></i></button>
+            `;
+            container.appendChild(row);
+            updateRawRemoveButtons(container);
+            row.querySelector('input[name="itemName[]"]').focus();
+        }
+
+        function removeRawRow(btn) {
+            const row = btn.closest('.product-row'); const cont = row.parentElement;
+            if (cont.querySelectorAll('.product-row').length <= 1) { row.querySelectorAll('input').forEach(i => i.value = ''); return; }
+            row.style.opacity = '0'; row.style.transform = 'translateX(20px)'; setTimeout(() => { row.remove(); updateRawRemoveButtons(cont); }, 250);
+        }
+        function updateRawRemoveButtons(cont) { cont.querySelectorAll('.product-row').forEach(r => r.querySelector('.remove-row-btn').classList.toggle('hidden', cont.querySelectorAll('.product-row').length === 1)); }
+
+        function submitRawMaterial(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const date = fd.get('date') || 'N/A', dept = fd.get('department') || 'N/A';
+            const names = fd.getAll('itemName[]'), qtys = fd.getAll('itemQty[]'), units = fd.getAll('itemUnit[]');
+            let list = ''; let has = false;
+            for (let i = 0; i < names.length; i++) {
+                if (!names[i].trim()) continue;
+                has = true;
+                const unit = units[i]?.trim() || 'KG';
+                list += `${i + 1}. *${names[i].trim()}* — Qty: ${qtys[i] || 'N/A'} ${unit}\n`;
+            }
+            if (!has) { alert('Add at least one item.'); return; }
+            const msg = `*Raw Material Request*\n\n*Date:* ${date}\n*Department:* ${dept}\n\n*Items:*\n${list}`;
+            window.open(`https://wa.me/923269076490?text=${encodeURIComponent(msg)}`, '_blank');
+            e.target.reset();
+            closeModal('rawMaterialModal');
+            const cont = document.getElementById('rawMaterialRows');
+            cont.querySelectorAll('.product-row').forEach((r, i) => { if (i > 0) r.remove(); else { r.querySelectorAll('input').forEach(inp => inp.value = ''); r.querySelector('input[name="itemUnit[]"]').value = 'KG'; } });
+            updateRawRemoveButtons(cont);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id); m.classList.add('active'); document.body.style.overflow = 'hidden';
+            const d = m.querySelector('input[type="date"]'); if (d && !d.value) d.value = new Date().toISOString().split('T')[0];
+        }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+        function closeModalOutside(e, id) { if (e.target === e.currentTarget) closeModal(id); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active')); });
+
+        function submitDemand(e, type) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const date = fd.get('date') || 'N/A', dept = fd.get('department') || 'N/A';
+            const names = fd.getAll('productName[]'), qtys = fd.getAll('productQty[]'), units = fd.getAll('productUnit[]'), prices = fd.getAll('productPrice[]');
+            let list = ''; let has = false;
+            for (let i = 0; i < names.length; i++) {
+                if (!names[i].trim()) continue;
+                has = true;
+                const qty = qtys[i] || 'N/A';
+                const unit = units[i] || 'Pcs';
+                const price = prices[i] ? ` (Price: ${prices[i]} PKR)` : '';
+                list += `${i + 1}. *${names[i].trim()}* — Qty: ${qty} ${unit}${price}\n`;
+            }
+            if (!has) { alert('Add at least one item.'); return; }
+            const label = type === 'local' ? 'Local' : 'Karachi';
+            const msg = `*New Demand Request (${label})*\n\n*Date:* ${date}\n*Department:* ${dept}\n\n *Items:*\n${list}`;
+            window.open(`https://wa.me/923269076490?text=${encodeURIComponent(msg)}`, '_blank');
+            e.target.reset();
+            closeModal(type === 'local' ? 'localDemandModal' : 'karachiDemandModal');
+            const cont = document.getElementById(type === 'local' ? 'localProductRows' : 'karachiProductRows');
+            cont.querySelectorAll('.product-row').forEach((r, i) => { if (i > 0) r.remove(); else { r.querySelectorAll('input').forEach(inp => inp.value = ''); r.querySelector('select').value = 'Pcs'; } });
+            updateRemoveButtons(cont);
+        }
+
+        const mobileToggle = document.getElementById('mobileMenuToggle'), mobileClose = document.getElementById('mobileMenuClose'),
+            menu = document.getElementById('mobileMenu'), backdrop = document.getElementById('mobileMenuBackdrop');
+        function openMobile() { menu.classList.add('active'); backdrop.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeMobileMenu() { menu.classList.remove('active'); backdrop.classList.remove('active'); document.body.style.overflow = ''; }
+        mobileToggle.addEventListener('click', openMobile); mobileClose.addEventListener('click', closeMobileMenu); backdrop.addEventListener('click', closeMobileMenu);
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('nav-scrolled', window.scrollY > 40);
+            document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 450);
+        });
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initAutocomplete(document.getElementById('localProductRows'));
+            initAutocomplete(document.getElementById('karachiProductRows'));
+            document.getElementById('productsGrid').classList.add('hidden');
+            document.getElementById('searchPrompt').classList.remove('hidden');
+            updateRawRemoveButtons(document.getElementById('rawMaterialRows'));
+        });
+    </script>
+</body>
+</html>
